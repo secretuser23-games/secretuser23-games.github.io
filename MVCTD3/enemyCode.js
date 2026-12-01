@@ -269,6 +269,18 @@ var enemySpawnArray = [
         {type: enemyArray.sharkbowl, inBetweenTime: 250, amount: 3}
     ]
 ];
+
+//did you choose to not use a retry token?
+function dontUseRetryToken(){
+ hp = (10 ** 10); window.location.reload();   
+}
+
+//did you use a retry token?
+function useRetryToken(){
+    retryTokens--;
+    setSaves("MVCTD3-economy", JSON.stringify({retryTokens: retryTokens, catCoins: catCoins}));
+    enemyStats = [];hp = 100;currentRound--;updateProgressBar(hp);
+}
 //Update enemy info
 var gameIsStillPlaying = true;
 var hasSeenEachEnemy = [false, false, false, false, false, false, false, false, false, false, false, false, false, false, false, false];
@@ -295,7 +307,7 @@ function updateEnemyStats(){
             if (!nextWaypoint) {
                 hp -= enemy.type.hpToDrain;
                 updateProgressBar(hp);
-                if(hp <= 0){alert("Out of lives! Please reload the game or click OK to automatically reload the page."); hp = (10 ** 10);window.location.reload();}
+                if(hp <= 0){alert("Out of lives! Would you like to use a Retry Token? (All enemies are deleted, you keep the money you have made, and the round restarts for one token). If you chose No, you will be kicked out to the main menu."); var doesUseRetryToken = (retryTokens != 0) ? confirm("Do you want to use a Retry Token? You have " + retryTokens+ " left."):alert("No tokens left to use!"); if (doesUseRetryToken) {useRetryToken();return;} else {dontUseRetryToken();}}
                 enemyStats.splice(i, 1); 
                 continue;
             }

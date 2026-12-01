@@ -48,6 +48,7 @@ function openMap(mapID){
 if(localStorage.getItem("mvctd3-settings") === null){
     alert("Welcome to Mice Vs. Cats TD Version 3! To start, choose a map (I recommend the first one) and continue to playing! Or, if you want, go to the Settings to toggle a few things."); 
     settings = {showTutorial: true, sidebarHexBackgroundColor: "#a52a2a", sidebarHexTextColor: "#ffffff", bodyBackgroundTextColor: "#888888", currentVersion: currentVersion};
+    localStorage.setItem("MVCTD3-economy", JSON.stringify({catCoins: 100, retryTokens: 1}));
     localStorage.setItem("mvctd3-settings", JSON.stringify(settings));
 }
 var settings = getSaveDataInfo("mvctd3-settings");
@@ -106,6 +107,9 @@ function toggleSetting(settingID){
     }
     setTimeout(() => {localStorage.setItem("mvctd3-settings", JSON.stringify(settings)); populateSettingsMenu();}, 250);
 }
+gebid("retryP").innerHTML = "Retry Tokens: " + getSaveDataInfo("MVCTD3-economy").retryTokens;
+gebid("catCoinP").innerHTML = "Cat Coins: " + getSaveDataInfo("MVCTD3-economy").catCoins;
+
 function setImageToSrc(image, srcLink){
     gebid(image).src=srcLink;
 }

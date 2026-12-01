@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Come Buy Things at MVC Shop V3!</title>
+        <style>
+            table {
+            width: 100vh;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            }
+            th, td {
+            border: 1px solid #dddddd;
+            padding: 10px;
+            text-align: left;
+            }
+            th {
+            background-color: #f4f4f4;
+            width: 30%;
+            }
+            tr.main{
+                height:90vh;
+            }
+            thead{
+                height:10%;
+            }
+        </style>
+    </head>
+    <body>
+        <table><thead><tr><td title="These days, 1 Retry Token is around 50 Cat Coins.">Cat Coins   &lt;-&gt;  Retry Tokens</td><td>Amounts:</td><td>Coming Soon!</td></tr></thead>
+        <tbody>
+            <tr class="main"><th><button onclick="buyRT()">Buy (50CC = 1RT)</button><button onclick="sellRT()">Sell (1RT = 50CC)</button></th>
+            <th><p id="catCoinsP">Cat Coins: 100</p><p id="retryP">Retry Tokens: 1</p></th><th>Coming Soon!</th></tr></tbody></table>
+        <script src="shop.js"></script>
+    </body>
+</html>

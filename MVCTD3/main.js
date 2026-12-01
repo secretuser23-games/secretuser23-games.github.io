@@ -3,7 +3,7 @@
 //Rounds to 100 with bosses every 10 rounds
 //Multi-lane maps
 //Global Retry Tokens and Cash to spend for repeating permanent upgrades.
-//
+//Story mode with True Bosses, LATER
 //
 //62.5 is one unit
 //31.25 is half a unit
@@ -11,8 +11,28 @@
 //Split into 5 parts: This, projectiles.js, towerCode.js, enemyCode.js, and track#.js
 //when using initImage, /images/ is auto applied
 //WHEN RELEASING, remove "dev" from start to help
+
+
+//Set logs info
+document.addEventListener("keydown", function(event) {
+    if (event.key === "d") {
+        var logs = gebid("logs");
+        if(logs) {
+            if(logs.classList.contains("showLogs")){
+                logs.classList.remove("showLogs");
+                logs.classList.add("hideLogs");
+            } else {
+                logs.classList.remove("hideLogs");
+                logs.classList.add("showLogs");
+            }
+        }
+    }
+});
 function getSaves(lsID){
     return JSON.parse(localStorage.getItem(lsID));
+}
+function setSaves(lsID, change){
+    localStorage.setItem(lsID, change);
 }
 var settings = getSaves("mvctd3-settings");
 if(settings.sidebarHexBackgroundColor != "#a52a2a"){gebid("leftPart").style.backgroundColor = settings.sidebarHexBackgroundColor;gebid("rightPart").style.backgroundColor = settings.sidebarHexBackgroundColor;}
@@ -44,7 +64,7 @@ window.initImage = function(src){
     out.onerror = function() {
         loading++; 
         error("Failed to load image at destination path: images/" + src);
-        alert("Could not find image: images/" + src + ".");
+        alert("Could not find image: images/" + src + ". WARNING: If the game attempt to use this image, it will most likely crash. Please report this bug at the main menu immediatly.");
     };
     out.src = "images/" + src; 
     return out;
@@ -73,23 +93,6 @@ var lightWaterCover = initImage("lightWaterCover.png");
 var nukeEffect = initImage("effects/nukeImages/nukeEffect.png");
 var nukeEffect2 = initImage("effects/nukeImages/nukeEffect2.png");
 var nukeEffect3 = initImage("effects/nukeImages/nukeEffect3.png");
-
-
-//Set logs info
-document.addEventListener("keydown", function(event) {
-    if (event.key === "d") {
-        var logs = gebid("logs");
-        if(logs) {
-            if(logs.classList.contains("showLogs")){
-                logs.classList.remove("showLogs");
-                logs.classList.add("hideLogs");
-            } else {
-                logs.classList.remove("hideLogs");
-                logs.classList.add("showLogs");
-            }
-        }
-    }
-});
 
 //Logs messages (log, warn and error) and clearLogs() to flush info
 function log(message) {
@@ -152,7 +155,7 @@ updateProgressBar(100);
 
 //Main define variables (basically the longest line in this whole thing)
 //effects require an initImage broken into frames (starts at 0), x pos, y pos, width, height, rotation, opacity, frame (current), and a max frame 
-var towerBeingPlacedType = 0, hasSeenEndlessModeAlert = false, effects = [], money = 500, farmsBuffExtraMoney = 0, hp = 100, selectedTower = null, towerOpenedID = 0, globalTowerID = 0, isPlacingTower = false, placementX = 0, mouseX = 0, mouseY = 0, placementY = 0, isSpawningFinished = false, preSpaceSpeed = 1, isSpaceHeldDown = false, enemySpawnedIDs = 0, currentWave = 0, gameInterval = null, framesToSpawn = 0, currentSpeed = 1, frameCount = 0, totalFramesRendered = 0, lastTime = performance.now(), currentRound = 0, fps = 60, isGameLoopRunning = false, eorMoney = 0; 
+var towerBeingPlacedType = 0, hasSeenEndlessModeAlert = false, effects = [], money = 500, farmsBuffExtraMoney = 0, hp = 100, selectedTower = null, towerOpenedID = 0, globalTowerID = 0, isPlacingTower = false, placementX = 0, mouseX = 0, mouseY = 0, placementY = 0, isSpawningFinished = false, preSpaceSpeed = 1, isSpaceHeldDown = false, enemySpawnedIDs = 0, currentWave = 0, gameInterval = null, framesToSpawn = 0, currentSpeed = 1, frameCount = 0, totalFramesRendered = 0, lastTime = performance.now(), currentRound = 0, fps = 60, isGameLoopRunning = false, eorMoney = 0, retryTokens = getSaves("MVCTD3-economy").retryTokens, catCoins = getSaves("MVCTD3-economy").catCoins; 
 
 
 
@@ -300,12 +303,18 @@ function activateCatnip(){
 //Nuke ability
 function activateNuke(){
     if(money >= 1000){
+    var pushEffect = [];
+    for(var i=0; i<10; i++){pushEffect.push(nukeEffect);}
+    for(var j=0; j<10; j++){pushEffect.push(nukeEffect2);}
+    for(var k=0; k<10; k++){pushEffect.push(nukeEffect3);}
+    for(var l=0; l<10; l++){pushEffect.push(nukeEffect2);}
+    for(var m=0; m<10; m++){pushEffect.push(nukeEffect);}
     effects.push({
-        image: [nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect3, nukeEffect3, nukeEffect3, nukeEffect3, nukeEffect3, nukeEffect3, nukeEffect3, nukeEffect3, nukeEffect3, nukeEffect3, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect2, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect, nukeEffect],
+        image: pusheffect,
         x: 500, y: 500, width:1000, height:1000, direction: 0, frame: 0, opacity: 0.75
     });
-    for(var j=0; j<50; j++){
-    setTimeout(nuke2, (1000/60)*j);}}
+    for(var n=0; n<50; n++){
+    setTimeout(nuke2, (1000/60)*n);}}
     else{alert("Not enough money to activate nuke!");}
 }
 
@@ -442,7 +451,7 @@ gebid("nextRoundButton").addEventListener("contextmenu", function(event){
 gebid("speedButton").addEventListener("contextmenu", function(event) {
     preSpaceSpeed = currentSpeed; 
     event.preventDefault(); 
-    var gameSpeedPrompt = prompt("How fast (1 is normal speed) do you want the game to be? Max allowed speed is 20x.");
+    var gameSpeedPrompt = prompt("How fast (1 is normal speed) do you want the game to be? Max allowed speed is 10x.");
     
     if (gameSpeedPrompt !== null && gameSpeedPrompt.trim() !== "" && Number.isFinite(Number(gameSpeedPrompt))) {
       var requestedSpeed = parseFloat(gameSpeedPrompt);
@@ -451,7 +460,7 @@ gebid("speedButton").addEventListener("contextmenu", function(event) {
           return;
       }
       
-      currentSpeed = Math.min(requestedSpeed, 20); 
+      currentSpeed = Math.min(requestedSpeed, 10); 
       console.log("Game speed changed to: " + currentSpeed + "x");
       
       clearInterval(gameInterval);
