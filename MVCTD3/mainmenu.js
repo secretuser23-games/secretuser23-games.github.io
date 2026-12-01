@@ -51,6 +51,10 @@ if(localStorage.getItem("mvctd3-settings") === null){
     localStorage.setItem("MVCTD3-economy", JSON.stringify({catCoins: 100, retryTokens: 1}));
     localStorage.setItem("mvctd3-settings", JSON.stringify(settings));
 }
+if(localStorage.getItem("MVCTD3-economy") === null){
+    alert("Here are 100 Cat Coins and a Retry Token to help you!");
+    localStorage.setItem("MVCTD3-economy", JSON.stringify({catCoins: 100, retryTokens: 1}));
+}
 var settings = getSaveDataInfo("mvctd3-settings");
 if(settings.currentVersion != currentVersion){
     alert ("New version found! Some settings could be wrong, so give us a couple seconds to fill in what's missing.");
