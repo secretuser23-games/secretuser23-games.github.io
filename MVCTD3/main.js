@@ -46,7 +46,7 @@ if(getSaves("mvctd3-chosenMap") === null){alert("No map chosen, auto-redirecting
 localStorage.setItem("mvctd3-chosenMap", null);
 //Setup variables
 //qwertyuiopasdfghjklzxcvbnm
-var version = "X.8.0";
+var version = "0.1.0";
 var loading = 0;
 var loadingMax = 0;
 function gebid(id) {

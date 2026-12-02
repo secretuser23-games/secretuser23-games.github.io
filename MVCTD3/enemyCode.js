@@ -467,7 +467,7 @@ function startNextRound() {
             var nextRoundIndex = currentRound + 1;
             if (nextRoundIndex >= enemySpawnArray.length) {
                 if(hasSeenEndlessModeAlert != true){
-                alert("You won! Reload the page to retry the demo again. OR keep playing to unlock ENDLESS MODE, where the enemies get randomized each round and become more and more later on! That's fun!");hasSeenEndlessModeAlert = true;}
+                alert("You won! Please choose to end now and collect 60 Cat Coins or keep playing to unlock ENDLESS MODE, where the enemies get randomized each round and become more and more later on. (Yes, you still get the rewards by continuing on.)");hasSeenEndlessModeAlert = true;catCoins += 60;setSaves("MVCTD3-economy", JSON.stringify({catCoins: catCoins, retryTokens: retryTokens}));var choice = confirm("Do you want to head home?");if(choice == true){window.location.href="index.html";}}
                 var rme = 25*1.15 ** currentRound;
                 enemySpawnArray.push([]);
                 while(rme > 0){

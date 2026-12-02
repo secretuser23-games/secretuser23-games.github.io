@@ -1,9 +1,12 @@
 var retryTokens = JSON.parse(localStorage.getItem("MVCTD3-economy")).retryTokens;
 var catCoins = JSON.parse(localStorage.getItem("MVCTD3-economy")).catCoins;
+gebid("catCoinsP").innerHTML = "Cat Coins: " + catCoins;
+gebid("retryP").innerHTML = "Retry Tokens: " + retryTokens;
 function gebid(gebid){return document.getElementById(gebid); }
 function reloadAmounts(){
     gebid("catCoinsP").innerHTML = "Cat Coins: " + catCoins;
     gebid("retryP").innerHTML = "Retry Tokens: " + retryTokens;
+    localStorage.setItem("MVCTD3-economy", JSON.stringify({catCoins: catCoins, retryTokens: retryTokens}));
 }
 function sellRT(){
     var amount = prompt("Choose how many to sell (you have " + retryTokens + ")");

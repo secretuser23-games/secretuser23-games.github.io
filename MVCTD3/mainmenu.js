@@ -153,3 +153,13 @@ gebid("bodyBGHEX").addEventListener("input", (event) => {
 function resetSettings(){
     var choice = confirm("Are you sure you want to reset settings?");
     if(choice == true){settings = {showTutorial: true, sidebarHexBackgroundColor: "#a52a2a", sidebarHexTextColor: "#ffffff", buttonHexBackgroundColor: "#4caf50", buttonHexTextColor: "#ffffff", bodyBackgroundTextColor: "#888888", currentVersion: currentVersion};localStorage.setItem("mvctd3-settings", JSON.stringify(settings));location.reload();}}
+
+const formBtn = document.getElementById('reportBug');
+const btn2 = gebid("rating");
+
+btn2.addEventListener('click', () => {
+    window.open('https://forms.gle/uLqK1k9P1F6rXQJMA', '_blank', 'noopener,noreferrer');
+});
+formBtn.addEventListener('click', () => {
+    window.open('https://forms.gle/6PboHtvUJaRwqcdg7', '_blank', 'noopener,noreferrer');
+});

@@ -86,19 +86,66 @@ function checkForTargetedEnemy(towerX, towerY, targetPriority, range){
     var tPx = towerX * 62.5 + 31.25;
     var tPy = towerY * 62.5 + 31.25;
     
-    var maxDistance = -1; // Track the highest progress score seen so far
 
-    for(var i = 0; i < enemyStats.length; i++){
-        var enemy = enemyStats[i];
-        
-        // Check if this enemy is within the tower's shooting radius
-        if(findDist(tPx, tPy, enemy.x, enemy.y) <= range){
-            
-            // "First" targeting: Pick the enemy that has traveled the most total distance
-            if(targetPriority === "first") {
+    
+    if(targetPriority === "first") {
+    var maxDistance = -1;
+        for(var i = 0; i < enemyStats.length; i++){
+            var enemy = enemyStats[i];
+            if(findDist(tPx, tPy, enemy.x, enemy.y) <= range){
                 if(enemy.distanceTraveled > maxDistance) {
                     maxDistance = enemy.distanceTraveled;
-                    out = i; // Save this enemy's index as the current prime target
+                    out = i;
+                }
+            }
+        }
+    }
+    else if(targetPriority === "strong") {
+        var highestDamage = 0;
+        var maxDist = -1;
+        for(var j = 0; j < enemyStats.length; j++){
+            var selected = enemyStats[j];
+            if(selected.type.hpToDrain > highestDamage){
+                highestDamage = selected.type.hpToDrain;
+                maxDist = selected.distanceTraveled;
+                out = j;
+            }
+            else if(selected.type.hpToDrain == highestDamage){
+                if(selected.type.distanceTraveled > maxDist){
+                    highestDamage = selected.type.hpToDrain;
+                    maxDist = selected.distanceTraveled;
+                    out = j;
+                }
+            }
+        }
+    }
+    else if(targetPriority === "weak"){//reverse of strong basically
+        var lowestDamage = 99999999999999999999999999999;
+        var maxDistnace = 999999999999999999999;
+        for(var k = 0; k < enemyStats.length; k++){
+            var chosen = enemyStats[k];
+            if(chosen.type.hpToDrain < lowestDamage){
+                lowestDamage = chosen.type.hpToDrain;
+                maxDistnace = chosen.distanceTraveled;
+                out = k;
+            }
+            else if(chosen.type.hpToDrain == lowestDamage){
+                if(chosen.type.distanceTraveled < maxDistnace){
+                    lowestDamage = chosen.type.hpToDrain;
+                    maxDistnace = chosen.distanceTraveled;
+                    out = k;
+                }
+            }
+        }
+    }
+    else if(targetPriority === "last"){//reverse of first basically
+        var maxDist2 = 999999999999999999999999;
+        for(var l = 0; l < enemyStats.length; l++){
+            var emeny = enemyStats[l];
+            if(findDist(tPx, tPy, emeny.x, emeny.y) <= range){
+                if(emeny.distanceTraveled > maxDist2) {
+                    maxDist2 = emeny.distanceTraveled;
+                    out = l;
                 }
             }
         }
