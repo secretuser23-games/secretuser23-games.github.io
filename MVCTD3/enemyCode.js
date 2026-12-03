@@ -263,7 +263,7 @@ var enemySpawnArray = [
         {type: enemyArray.fishbowl, inBetweenTime: 20, amount: 100}
     ],
     [//59
-        {type: enemyArray.dblue, inBetweenTime: 20, amount: 1000}
+        {type: enemyArray.dBlue, inBetweenTime: 20, amount: 1000}
     ],
     [//60
         {type: enemyArray.sharkbowl, inBetweenTime: 250, amount: 3}
@@ -421,25 +421,8 @@ function updateEnemyStats(){
                     else if(enemy.type == enemyArray.shark){//inside layer of boss 2
                         enemy.currentHP = 5;
                         enemy.type = enemyArray.fishbowl;
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);
+                        for(var l=0; l < 20; l++){
+                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);}
                     }
                     else{
                     enemyStats.splice(i, 1);}

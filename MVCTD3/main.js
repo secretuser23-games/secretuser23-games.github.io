@@ -46,7 +46,7 @@ if(getSaves("mvctd3-chosenMap") === null){alert("No map chosen, auto-redirecting
 localStorage.setItem("mvctd3-chosenMap", null);
 //Setup variables
 //qwertyuiopasdfghjklzxcvbnm
-var version = "0.1.0";
+var version = "0.2.0";
 var loading = 0;
 var loadingMax = 0;
 function gebid(id) {
@@ -83,6 +83,7 @@ var roadRU = initImage("RoadRU.png");
 var grass = initImage("grass.png");
 var end = initImage("endU.png");
 var flamingOverlay = initImage("enemies/flaming.png");
+var psnOverlay = initImage("enemies/poisoned.png");
 var grassRock = initImage("grassRock.png");
 var water = initImage("water/Water.png");
 var deepWater = initImage("water/deepWater.png");
@@ -155,7 +156,7 @@ updateProgressBar(100);
 
 //Main define variables (basically the longest line in this whole thing)
 //effects require an initImage broken into frames (starts at 0), x pos, y pos, width, height, rotation, opacity, frame (current), and a max frame 
-var towerBeingPlacedType = 0, hasSeenEndlessModeAlert = false, effects = [], money = 500, farmsBuffExtraMoney = 0, hp = 100, selectedTower = null, towerOpenedID = 0, globalTowerID = 0, isPlacingTower = false, placementX = 0, mouseX = 0, mouseY = 0, placementY = 0, isSpawningFinished = false, preSpaceSpeed = 1, isSpaceHeldDown = false, enemySpawnedIDs = 0, currentWave = 0, gameInterval = null, framesToSpawn = 0, currentSpeed = 1, frameCount = 0, totalFramesRendered = 0, lastTime = performance.now(), currentRound = 0, fps = 60, isGameLoopRunning = false, eorMoney = 0, retryTokens = getSaves("MVCTD3-economy").retryTokens, catCoins = getSaves("MVCTD3-economy").catCoins; 
+var towerBeingPlacedType = 0, hasSeenEndlessModeAlert = false, effects = [], money = 500, farmsBuffExtraMoney = 0, hp = 100, selectedTower = null, towerOpenedID = 0, globalTowerID = 0, isPlacingTower = false, placementX = 0, mouseX = 0, mouseY = 0, placementY = 0, isSpawningFinished = false, preSpaceSpeed = 1, isSpaceHeldDown = false, enemySpawnedIDs = 0, currentWave = 0, gameInterval = null, framesToSpawn = 0, currentSpeed = 1, frameCount = 0, totalFramesRendered = 0, lastTime = performance.now(), currentRound = 0, fps = 60, isGameLoopRunning = false, eorMoney = 0, retryTokens = getSaves("MVCTD3-economy").retryTokens, catCoins = getSaves("MVCTD3-economy").catCoins, draw = true; 
 
 
 
@@ -181,7 +182,7 @@ function scaleImage(wantedWidth, wantedHeight){
 
 //Function to draw important images in canvas made above
 function drawImg(image, x, y, width, height, rotation = 0, opacity = 1) {
-    if (!image || !ctx) return; 
+    if (!image || !ctx || draw == false) return; 
     ctx.imageSmoothingEnabled = false;
     const [scaledW, scaledH] = scaleImage(width, height);
     const [scaledX, scaledY] = scaleImage(x, y);
@@ -236,8 +237,6 @@ function toggleSpeed(){
         currentSpeed = 1;
     }
     preSpaceSpeed = currentSpeed;
-    clearInterval(gameInterval);
-    gameInterval = setInterval(frame, 1000/(60*currentSpeed));
 }
 
 //Draw the enemies
@@ -248,7 +247,7 @@ function drawEnemies(){
             var enemy = enemyStats[i];
             
             // 1. Draw the base enemy sprite cleanly
-            if(enemy.type.type == "boss1"){
+            if(enemy.type.type == "boss1" || enemy.type.type == "shark" || enemy.type.type == "sharkbowl"){
                 drawImg(enemy.type.src, enemy.x, enemy.y, 125, 125, 0);
             }
             else{
@@ -266,13 +265,34 @@ function drawEnemies(){
                 }
             }
             
-            // 3. Render the overlay scaled perfectly to match the enemy type bounds
+            // 3. Render the overlay scaled perfectly to match the enemy
             if(isOnFire){
-                if(enemy.type.type == "boss1"){
-                    drawImg(flamingOverlay, enemy.x, enemy.y, 125, 125, 0);
+                if(enemy.type.type == "boss1" || enemy.type.type == "shark" || enemy.type.type == "sharkbowl"){
+                    drawImg(flamingOverlay, enemy.x, enemy.y+31.25, 125,250, 0);
                 }
                 else{
                     drawImg(flamingOverlay, enemy.x, enemy.y, 62.5, 62.5, enemy.direction, 0.5);
+                }
+            }
+            
+            // 4. Check if the enemy is poisoned
+            var psn = false;
+            if(enemy.debuffs && enemy.debuffs.length > 0){
+                for(var e=0; e<enemy.debuffs.length; e++){
+                    if(enemy.debuffs[e].name === "rattrap-poison"){
+                        psn = true;
+                        break; // Found it, no need to keep checking
+                    }
+                }
+            }
+            
+            // 5. Render the overlay scaled perfectly to match the enemy
+            if(psn){
+                if(enemy.type.type == "boss1" || enemy.type.type == "shark" || enemy.type.type == "sharkbowl"){
+                    drawImg(psnOverlay, enemy.x, enemy.y+31.25, 125,250, 0);
+                }
+                else{
+                    drawImg(psnOverlay, enemy.x, enemy.y, 62.5, 62.5, enemy.direction, 0.5);
                 }
             }
         }
@@ -335,12 +355,12 @@ function drawEffects(){
 function roundToSize(numToRound, length){//length is how many numbers after the decimal you want
     return numToRound.toFixed(length);
 }
-log(roundToSize(100.55, 1));
 
 
 //Main game loop
 function frame(){
     for(var l=0; l<currentSpeed; l++){
+        if(l == currentSpeed-1){draw = true;}else{draw = false;}
     var framePart = 0;
     frameCount++;
     totalFramesRendered++; 
@@ -383,7 +403,7 @@ function frame(){
         if (isPlacingTower) {
             ctx.globalAlpha = 0.6;
             var type = null;
-            if(towerBeingPlacedType == 0){type = towerLists.basic.image;} else if(towerBeingPlacedType == 1){type = towerLists.music.image;} else if(towerBeingPlacedType == 2){type = towerLists.boat.image;} else if(towerBeingPlacedType == 3){type = towerLists.super.image;} else if(towerBeingPlacedType == 4){type = towerLists.farm.image;} else if(towerBeingPlacedType == 5){type = towerLists.fire.image;}
+            if(towerBeingPlacedType == 0){type = towerLists.basic.image;} else if(towerBeingPlacedType == 1){type = towerLists.music.image;} else if(towerBeingPlacedType == 2){type = towerLists.boat.image;} else if(towerBeingPlacedType == 3){type = towerLists.super.image;} else if(towerBeingPlacedType == 4){type = towerLists.farm.image;} else if(towerBeingPlacedType == 5){type = towerLists.fire.image;} else if(towerBeingPlacedType == 6){type = towerLists.sniper.image;} else if(towerBeingPlacedType == 7){type = towerLists.rattrap.image;}
             drawImg(type, placementX * 62.5+31.25, placementY * 62.5+31.25, 62.5, 62.5, 0);
             ctx.globalAlpha = 1.0;
         }
@@ -433,11 +453,11 @@ addNewScript("enemyCode.js");
 addNewScript("towerCode.js");
 addNewScript("projectiles.js");
 
-
+if(version.includes("dev")){
 //Gets next round button to add a function to it.
 gebid("nextRoundButton").addEventListener("contextmenu", function(event){
     event.preventDefault();
-    var skipAmount = prompt("How many rounds to skip? (Will be removed in prebeta 0.1)");
+    var skipAmount = prompt("How many rounds to skip? (Will)");
     if (skipAmount !== null && skipAmount.trim() !== "" && Number.isFinite(Number(skipAmount))) {
         for(var i=0; i < skipAmount; i++){
             currentRound++;
@@ -446,7 +466,7 @@ gebid("nextRoundButton").addEventListener("contextmenu", function(event){
         }
     }
 });
-
+}
 //Gets speed button right click to set up to 20x speed.
 gebid("speedButton").addEventListener("contextmenu", function(event) {
     preSpaceSpeed = currentSpeed; 

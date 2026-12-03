@@ -13,6 +13,7 @@
     <table id="towerSidebar" style="display:none; border:2px solid black; width:30vh; height:100vh; min-width:30vh;">
         <thead><tr><td>Upgrades:</td></tr></thead>
         <tbody>
+            <tr><td><button class="prioButton" id="firstBtn">First</button><button class="prioButton" id="lastBtn">Last</button><button class="prioButton" id="strongBtn">Strong</button><button class="prioButton" id="weakBtn">Weak</button></td></tr>
             <tr><td><button clss="uiButton" onclick="openStatsMenu()" class="uiButton">Check Tower Stats</button></td></tr>
             <tr><td id="upgradeType">Tower ID: </td></tr>
             <tr><td><button onclick="attemptBuySpeedUpgrade()" title="Increses firing speed by 20 percent. Stacks multiplicatively." class="uiButton">Buy Speed Upgrade</button></td></tr>
@@ -59,6 +60,14 @@
                     </td>
                     <td>
                         <img src="images/towers/fire.png" title="Fire tower: Sets enemies alight for 3 seconds. Every second, the enemy takes the appropriate damage. Cost 600" style="height:10vh" onclick="isPlacingTower = !isPlacingTower; towerBeingPlacedType = 5;if (isPlacingTower) {placementX = 7;placementY = 7;}">
+                    </td>
+                </tr>
+                <tr>
+                    <td>
+                        <img src="images/towers/sniper.png" title="Gun Cat: Shoots a bullet very quickly from far away at enemies. Cost 750." style="height:10vh" onclick="isPlacingTower = !isPlacingTower; towerBeingPlacedType = 6;if (isPlacingTower) {placementX = 7;placementY = 7;}">
+                    </td>
+                    <td>
+                        <img src="images/towers/rattrap.png" title="Mouse Trap: Every so often, throws a mouse trap on the ground. Attacks very slowly but does a lot of damage. Cost 450" style="height:10vh" onclick="isPlacingTower = !isPlacingTower; towerBeingPlacedType = 7;if (isPlacingTower) {placementX = 7;placementY = 7;}">
                     </td>
                 </tr>
                 <tr>

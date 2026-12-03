@@ -76,10 +76,67 @@ var towerLists = {
         specialUpgrades: [
             "Fire slows down attacked enemies by 10 percent.", 
             "The fire now explodes when hitting an enemy.", 
-            "ANy enemy hit by the explosion now is also set on fire for the one damage, but for a shorter time.", 
+            "Any enemy hit by the explosion now is also set on fire for the one damage, but for a shorter time.", 
             "Maximum upgrades have been unlocked in this path"]
-        }
-    };
+    },
+    sniper: {type: "sniper",
+        image: initImage("towers/sniper.png"),
+        speed: 120,
+        damage: 3,
+        range: 500, 
+        baseCost: 750,
+        specialCosts: [500,750,2000],
+        specialUpgrades: [
+            "Bullets now travel infinitely fast, instantly hitting the target.",
+            "Can target a second enemy nearby in one hit if they are close enough, following first priority.",
+            "Bullets set off a very large explosion from inside the targeted enemy.",
+            "Maxium upgrades unlocked in this path"
+        ]
+    },
+    rattrap: {type: "rattrap",
+        image: initImage("towers/rattrap.png"),
+        speed: 180,
+        damage: 5,
+        range: 250,
+        baseCost: 450,
+        specialCosts: [500,1500,2500],
+        specialUpgrades: [
+            "Loads rat traps with poison, causing the target to take extra damage later.",
+            "Rat traps now explode, causing all those nearby to take damage.",
+            "Rat traps snap so loud that they stun all nearby enemies for a little bit.",
+            "Maximum upgrades bought in this path"
+        ]
+    }
+};
+
+//function for summoning a tower
+function createTower(x,y,type, reload, lvl, id){
+    towerArray.push({
+                type: type, 
+                x:x, 
+                y:y, 
+                direction: Math.PI, 
+                reloadTime: reload,
+                level: lvl,
+                ID: id,
+                priority: "first",
+                effects:[]});
+    isPlacingTower =  false;
+}
+
+//Set up targeting priority buttons and the necessary function
+function changePriority(priority, towID){
+    towerArray[towID].priority = priority;
+    gebid("firstBtn").classList = "prioButton";
+    gebid("lastBtn").classList = "prioButton";
+    gebid("weakBtn").classList = "prioButton";
+    gebid("strongBtn").classList = "prioButton";
+    gebid(priority + "Btn").classList = "prioButtonSelected";
+}
+gebid("firstBtn").addEventListener("click", function(){changePriority("first", towerOpenedID);});
+gebid("lastBtn").addEventListener("click", function(){changePriority("last", towerOpenedID);});
+gebid("strongBtn").addEventListener("click", function(){changePriority("strong", towerOpenedID);});
+gebid("weakBtn").addEventListener("click", function(){changePriority("weak", towerOpenedID);});
 var towerArray = [];
 function checkForTargetedEnemy(towerX, towerY, targetPriority, range){
     var out = null; 
@@ -105,12 +162,12 @@ function checkForTargetedEnemy(towerX, towerY, targetPriority, range){
         var maxDist = -1;
         for(var j = 0; j < enemyStats.length; j++){
             var selected = enemyStats[j];
-            if(selected.type.hpToDrain > highestDamage){
+            if(selected.type.hpToDrain > highestDamage && findDist(tPx, tPy, selected.x, selected.y) <= range){
                 highestDamage = selected.type.hpToDrain;
                 maxDist = selected.distanceTraveled;
                 out = j;
             }
-            else if(selected.type.hpToDrain == highestDamage){
+            else if(selected.type.hpToDrain == highestDamage && findDist(tPx, tPy, selected.x, selected.y) <= range){
                 if(selected.type.distanceTraveled > maxDist){
                     highestDamage = selected.type.hpToDrain;
                     maxDist = selected.distanceTraveled;
@@ -124,12 +181,12 @@ function checkForTargetedEnemy(towerX, towerY, targetPriority, range){
         var maxDistnace = 999999999999999999999;
         for(var k = 0; k < enemyStats.length; k++){
             var chosen = enemyStats[k];
-            if(chosen.type.hpToDrain < lowestDamage){
+            if(chosen.type.hpToDrain < lowestDamage && findDist(tPx, tPy, chosen.x, chosen.y) <= range){
                 lowestDamage = chosen.type.hpToDrain;
                 maxDistnace = chosen.distanceTraveled;
                 out = k;
             }
-            else if(chosen.type.hpToDrain == lowestDamage){
+            else if(chosen.type.hpToDrain == lowestDamage && findDist(tPx, tPy, chosen.x, chosen.y) <= range){
                 if(chosen.type.distanceTraveled < maxDistnace){
                     lowestDamage = chosen.type.hpToDrain;
                     maxDistnace = chosen.distanceTraveled;
@@ -196,7 +253,7 @@ function updateTowerStats(){
         }
         var target;
         //Check if is farm, and then dont rotate if that is the answer
-        if(tower.type == towerLists.farm){
+        if(tower.type == towerLists.farm || tower.type == towerLists.rattrap){
             target = 1;
             tower.direction = 0;
         }
@@ -208,7 +265,7 @@ function updateTowerStats(){
         
         var targetedEnemy = null;
         if(enemyStats && enemyStats.length > 0){
-            targetedEnemy = checkForTargetedEnemy(tower.x, tower.y, "first", (tower.type.range *1.25 ** tower.level[1]));
+            targetedEnemy = checkForTargetedEnemy(tower.x, tower.y, tower.priority, (tower.type.range *1.25 ** tower.level[1]));
         }
         if(targetedEnemy === null || targetedEnemy === undefined) {
             if(tower.reloadTime <= 0) {
@@ -218,8 +275,8 @@ function updateTowerStats(){
         }
         var towerPixelX = tower.x * 62.5;
         var towerPixelY = tower.y * 62.5;
-        if(tower.type != towerLists.farm){
-        target = findTargetToFireAt("first", towerPixelX, towerPixelY, targetedEnemy);}
+        if(tower.type != towerLists.farm && tower.type != towerLists.rattrap){
+        target = findTargetToFireAt(tower.priority, towerPixelX, towerPixelY, targetedEnemy);}
         //Make shorter ASAP, as is too long
         if(target !== null){
             tower.direction = target;
@@ -316,8 +373,43 @@ function updateTowerStats(){
                         money += (tower.level[2]+1)*5+(farmsBuffExtraMoney*5);
                     }
                 }
+                
+                
                 else if(tower.type == towerLists.fire){
                     createProjectile(tower.x+0.5, tower.y+0.5, tower.direction, "fire", "basic", tower.level[2]+1, tower.level[3]);
+                }
+                
+                
+                else if(tower.type == towerLists.sniper){
+                    if(tower.level[3] == 0){
+                        createProjectile(tower.x+0.5, tower.y+0.5, tower.direction, "sniper", "basic", tower.level[2]+3, null);
+                    }
+                    if(tower.level[3] > 1){
+                        var baseTarget = enemyStats[targetedEnemy], extraTargetMaxDist = -1, extraTarget;
+                        for(var v = 0; v < enemyStats.length; v++){
+                            var distAwayFromBaseEnemy = findDist(baseTarget.x, baseTarget.y, enemyStats[v].x, enemyStats[v].y);
+                            if(distAwayFromBaseEnemy <= 62.5 && enemyStats[v].distanceTraveled >= extraTargetMaxDist && enemyStats[v] != baseTarget){
+                                extraTarget = enemyStats[v];
+                                extraTargetMaxDist = enemyStats[v].distanceTraveled;
+                            }
+                        }
+                        if(extraTarget != null){
+                            extraTarget.damageTaken += 1;
+                            log(JSON.stringify(extraTarget));
+                        }
+                    }
+                    if(tower.level[3] > 0){
+                        enemyStats[targetedEnemy].damageTaken += tower.level[2]+3;
+                    }
+                    if(tower.level[3] == 3){
+                        sniper3Explosion(tower.level[2]+1, enemyStats[targetedEnemy].x, enemyStats[targetedEnemy].y);
+                    }
+                }
+                else if(tower.type == towerLists.rattrap){
+                    //calls the find a space
+                    var location = findRatTrapSquare(tower.x, tower.y, (250 * 1.2 ** tower.level[1]));
+                    if(location != null){
+                    createProjectile(location[0]+0.5, location[1]+0.5, 0, "rattrap", "basic", tower.level[2]+5, tower.level[3]);}
                 }
             }
         }
@@ -337,15 +429,7 @@ function attemptPlaceTower(){
         else if(location.typeTrack == water || location.typeTrack == deepWater){
             if(towerBeingPlacedType == 2 && money >= 250){
                 money -= 250;
-                towerArray.push({
-                type: towerLists.boat, 
-                x:placementX, 
-                y:placementY, 
-                direction: Math.PI, 
-                reloadTime: towerLists.boat.speed,
-                level: [0,0,0,0,false],
-                ID: globalTowerID++,
-                effects:[]});
+                createTower(placementX, placementY, towerLists.boat, towerLists.boat.speed, [0,0,0,0,false], globalTowerID++);
                 isPlacingTower =  false;
             }
             else if(money < 250 && towerBeingPlacedType == 2){
@@ -368,7 +452,7 @@ function attemptPlaceTower(){
         else if(towerBeingPlacedType == 2 && money < 250){
             alert("Not enough money to place down! Cost is 250 btw");
         }
-        else if(towerBeingPlacedType == 3 && money < 500){
+        else if(towerBeingPlacedType == 3 && money < 1000){
             alert("Not enough money to place down! Cost is 1000 btw");
         }
         else if(towerBeingPlacedType == 4 && money < 1000){
@@ -377,79 +461,51 @@ function attemptPlaceTower(){
         else if(towerBeingPlacedType == 5 && money < 600){
             alert("Not enough money to place down! Cost is 600 btw");
         }
+        else if(towerBeingPlacedType == 6 && money < 750){
+            alert("Not enough money to place down! Cost is 750 btw");
+        }
+        else if(towerBeingPlacedType == 7 && money < 450){
+            alert("Not enough money to place down! Cost is 450 btw");
+        }
         else{
             location.tower = true;
             if(towerBeingPlacedType == 0){
                 money -= 150;
-                towerArray.push({
-                type: towerLists.basic, 
-                x:placementX, 
-                y:placementY, 
-                direction: Math.PI, 
-                reloadTime: towerLists.basic.speed,
-                level: [0,0,0,0,false],
-                ID: globalTowerID++,
-                effects:[]});
-                isPlacingTower =  false;
+                createTower(placementX, placementY, towerLists.basic, towerLists.basic.speed, [0,0,0,0,false], globalTowerID++);
                 }
             else if(towerBeingPlacedType == 4){
                 money -= 1000;
-                towerArray.push({
-                type: towerLists.farm, 
-                x:placementX, 
-                y:placementY, 
-                direction: 0, 
-                reloadTime: towerLists.farm.speed,
-                level: [0,0,0,0,false],
-                ID: globalTowerID++,
-                effects:[]});
+                createTower(placementX, placementY, towerLists.farm, towerLists.farm.speed, [0,0,0,0,false], globalTowerID++);
                 isPlacingTower =  false;
                 }
             else if(towerBeingPlacedType == 1){
                 money -= 300;
-                towerArray.push({
-                type: towerLists.music, 
-                x:placementX, 
-                y:placementY, 
-                direction: Math.PI, 
-                reloadTime: towerLists.music.speed,
-                level: [0,0,0,0,false],
-                ID: globalTowerID++,
-                effects:[]});
+                createTower(placementX, placementY, towerLists.music, towerLists.music.speed, [0,0,0,0,false], globalTowerID++);
                 isPlacingTower =  false;
                 }
             else if(towerBeingPlacedType == 2){
-                alert("This is a water tower, it cannot go on the land!");
+                alert("This is a water tower, it cannot go on land!");
             }
             else if(towerBeingPlacedType == 3){
                 money -= 1000;
-                towerArray.push({
-                type: towerLists["super"], 
-                x:placementX, 
-                y:placementY, 
-                direction: Math.PI, 
-                reloadTime: towerLists["super"].speed,
-                level: [0,0,0,0,false],
-                ID: globalTowerID++,
-                effects:[]});
-                isPlacingTower =  false;
+                createTower(placementX, placementY, towerLists.super, towerLists.super.speed, [0,0,0,0,false], globalTowerID++);
             }
             else if(towerBeingPlacedType == 5){
                 money -= 600;
-                towerArray.push({
-                type: towerLists.fire, 
-                x:placementX, 
-                y:placementY, 
-                direction: Math.PI, 
-                reloadTime: 90,
-                level: [0,0,0,0,false],
-                ID: globalTowerID++,
-                effects:[]});
-                isPlacingTower =  false;
+                createTower(placementX, placementY, towerLists.fire, towerLists.fire.speed, [0,0,0,0,false], globalTowerID++);
+            }
+            else if(towerBeingPlacedType == 6){
+                money -= 750;
+                createTower(placementX, placementY, towerLists.sniper, towerLists.sniper.speed, [0,0,0,0,false], globalTowerID++);
+            }
+            else if(towerBeingPlacedType == 7){
+                money -= 450;
+                createTower(placementX, placementY, towerLists.rattrap, towerLists.rattrap.speed, [0,0,0,0,false], globalTowerID++);
             }
         }
     }
 }
+
 
 //Alerts tower information
 function openStatsMenu(){
@@ -458,6 +514,7 @@ function openStatsMenu(){
     alertMessage += ("Range (each square is 1 in this case): " + towerArray[towerOpenedID].type.range/62.5* 1.25 ** towerArray[towerOpenedID].level[1] + "\n");
     alertMessage += ("Damage (maximum): " + (towerArray[towerOpenedID].type.damage + towerArray[towerOpenedID].level[2]) + "\n");
     alertMessage += ("Special Level: " + (towerArray[towerOpenedID].level[3] + "\n"));
+    alertMessage += ("Priority: " + towerArray[towerOpenedID].priority + "\n");
     alertMessage += ("Is Merged: No (will add later)");
     alert(alertMessage);
 }
@@ -497,8 +554,46 @@ function attemptBuySpecialUpgrade(){
     updateSidebarUI(towerArray[towerOpenedID]);
 }
 
+
+function findRatTrapSquare(towerX, towerY, range) {
+    var tPx = towerX * 62.5 + 31.25;
+    var tPy = towerY * 62.5 + 31.25;
+    var validSquares = [];
+
+    for (var y = 0; y < trackInfo.length; y++) {
+        for (var x = 0; x < trackInfo[y].length; x++) {
+            if (trackInfo[y][x].track === true) {
+                var sqPx = x * 62.5 + 31.25;
+                var sqPy = y * 62.5 + 31.25;
+
+                if (findDist(tPx, tPy, sqPx, sqPy) <= range) {
+                    var occupied = false;
+                    for (var j = 0; j < projectileList.length; j++) {
+                        if (
+                            projectileList[j].Type == projectileData.rattrap.basic &&
+                            projectileList[j].x === sqPx &&
+                            projectileList[j].y === sqPy
+                        ) {
+                            occupied = true;
+                            break;
+                        }
+                    }
+                    if (!occupied) {
+                        validSquares.push([x, y]);
+                    }
+                }
+            }
+        }
+    }
+
+    if (validSquares.length === 0) return null;
+    return validSquares[Math.floor(Math.random() * validSquares.length)];
+}
+
+
 //Update upgrade sidebar info
 function updateSidebarUI(tower) {
+    changePriority(towerArray[towerOpenedID].priority, towerOpenedID);
     var sidebar = gebid("towerSidebar");
     gebid("specialButton").title = tower.type.specialUpgrades[tower.level[3]];
     if (sidebar) sidebar.style.display = "block";

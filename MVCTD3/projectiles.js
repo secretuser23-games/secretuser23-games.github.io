@@ -9,8 +9,34 @@ var projectileData = {
     },
     fire: {
         basic: {Type: "Fire", projSpeed: 30, image: initImage("projectiles/fire/fire.png")}
+    },
+    sniper: {
+        basic: {Type: "Sniper", projSpeed: 100, image: initImage("projectiles/sniper/basic.png")}
+        
+    },
+    rattrap: {
+        basic: {Type: "rattrap", projSpeed: null, image: initImage("projectiles/rattrap/basic.png")}
     }
 };
+function sniper3Explosion(damage, x, y){
+    for(var i=0; i < enemyStats.length; i++){
+        var target = enemyStats[i];
+        if(findDist(target.x, target.y, x, y) <= 125){
+            target.damageTaken += damage;
+        }
+    }
+    effects.push({
+        image: [clawExplosion, clawExplosion, clawExplosion, clawExplosion2, clawExplosion2, clawExplosion2, clawExplosion3, clawExplosion3, clawExplosion3, clawExplosion4, clawExplosion4, clawExplosion4, clawExplosion5, clawExplosion5, clawExplosion5, clawExplosion6, clawExplosion6, clawExplosion6, clawExplosion7, clawExplosion7, clawExplosion7, clawExplosion8, clawExplosion8, clawExplosion8],
+        x: x, 
+        y: y, 
+        height: 125,
+        width: 125, 
+        rotation: 0, 
+        opacity: 1, 
+        frame: 0
+    });
+}
+
 var projectileList = [];
 //Draws projectiles
 function drawProjectiles(){
@@ -171,6 +197,99 @@ function drawProjectiles(){
                 projectileList.splice(i, 1);
                 continue;
             }
+        }
+        else if(proj.Type == projectileData.sniper.basic){
+            //Get x any y position update
+            proj.x += Math.cos(proj.direction) * proj.Type.projSpeed;
+            proj.y += Math.sin(proj.direction) * proj.Type.projSpeed;
+            
+            //If iff-screen, delete
+            if (proj.x < -100 || proj.x > 1100 || proj.y < -100 || proj.y > 1100) {
+                projectileList.splice(i, 1);
+                continue;
+            }
+            
+            //Draws the image
+            drawImg(proj.Type.image, proj.x, proj.y, 62.5, 62.5, proj.direction);
+            
+            //Sets has hit enemy to false
+            var hitEmeny = false;
+            
+            //For each enemy: 
+            for (var n = enemyStats.length - 1; n >= 0; n--) {
+                
+                //Get their distance to the projectile
+                var distnace = findDist(proj.x, proj.y, enemyStats[n].x, enemyStats[n].y);
+                
+                //If in striking range:
+                if (distnace <= 31.25) {
+                    
+                    //If damage code exists, set to amount, Otherwise set to 1 as backup
+                    var damg = proj.damage ? proj.damage : 1;
+                    
+                    //Update enemy damage taken
+                    enemyStats[n].damageTaken += damg;
+                    
+                    
+                    //Break projectile
+                    projectileList.splice(n, 1);
+                    hitEmeny = true;
+                    break;
+                }
+            }
+            if (hitEmeny) continue;
+        }
+        else if(proj.Type == projectileData.rattrap.basic){
+            var hitEmeny2 = false;
+            for (var o = enemyStats.length - 1; o >= 0; o--) {
+                
+                //Get their distance to the projectile
+                var distnace3 = findDist(proj.x, proj.y, enemyStats[o].x, enemyStats[o].y);
+                
+                //If in striking range:
+                if (distnace3 <= 62.5) {
+                    
+                    //If damage code exists, set to amount, Otherwise set to 1 as backup
+                    var damg67 = proj.damage ? proj.damage : 1;
+                    
+                    //Update enemy damage taken
+                    enemyStats[o].damageTaken += damg67;
+                    //if should poison, do that
+                    if(proj.explosion > 0){enemyStats[o].debuffs.push({name: "rattrap-poison", damage: 1, length: 180});}
+                    //if should explode, do that and show explosion
+                    if(proj.explosion > 1){
+                        for(var p = 0; p<enemyStats.length;p++){
+                            if(findDist(proj.x, proj.y, enemyStats[p].x, enemyStats[p].y) < 125){
+                                enemyStats[p].damageTaken += 2;
+                            }
+                        }
+                        effects.push({
+                            image: [clawExplosion, clawExplosion, clawExplosion, clawExplosion2, clawExplosion2, clawExplosion2, clawExplosion3, clawExplosion3, clawExplosion3, clawExplosion4, clawExplosion4, clawExplosion4, clawExplosion5, clawExplosion5, clawExplosion5, clawExplosion6, clawExplosion6, clawExplosion6, clawExplosion7, clawExplosion7, clawExplosion7, clawExplosion8, clawExplosion8, clawExplosion8],
+                            x: proj.x, 
+                            y: proj.y, 
+                            height: 125, 
+                            width: 125, 
+                            rotation: Math.random()*2*Math.PI, 
+                            opacity: 1, 
+                            frame: 0
+                        });
+                    }
+                    if(proj.explosion > 2){
+                        for(var q = 0; q<enemyStats.length;q++){
+                            if(findDist(proj.x, proj.y, enemyStats[q].x, enemyStats[q].y) < 125){
+                                enemyStats[q].debuffs.push({name: "rattrap-stun", length: 30, speed: 0.000001});
+                            }
+                        }
+                    }
+                    
+                    //Break projectile
+                    projectileList.splice(i, 1);
+                    hitEmeny2 = true;
+                    break;
+                }
+            }
+            if (hitEmeny2) continue;
+            drawImg(proj.Type.image, proj.x, proj.y, 62.5, 62.5, 0);
         }
     }
 }
