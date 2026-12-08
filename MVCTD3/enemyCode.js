@@ -303,7 +303,7 @@ function updateEnemyStats(){
                         }
                     }
                 }
-            var nextWaypoint = path[enemy.pathAmount+1];
+            var nextWaypoint = path[enemy.pathTaken][enemy.pathAmount+1];
             if (!nextWaypoint) {
                 hp -= enemy.type.hpToDrain;
                 updateProgressBar(hp);
@@ -346,63 +346,63 @@ function updateEnemyStats(){
                     }
                     else if(enemy.type == enemyArray.dBlue){
                         enemy.type = enemyArray.lBlue;
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"lBlue", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"lBlue", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         enemy.currentHP = 1;
                     }
                     else if(enemy.type == enemyArray.purple){
                         enemy.type = enemyArray.dBlue;
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"dBlue", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"dBlue", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         enemy.currentHP = 1;
                     }
                     else if(enemy.type == enemyArray.pink){
                         enemy.type = enemyArray.purple;
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"purple", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"purple", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         enemy.currentHP = 1;
                     }
                     else if(enemy.type == enemyArray.white){
                         enemy.type = enemyArray.pink;
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"dBlue", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"green", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"dBlue", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"green", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         
                         enemy.currentHP = 1;
                     }
                     else if(enemy.type == enemyArray.grey){
                         enemy.type = enemyArray.white;
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"white", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"white", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"white", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"white", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         enemy.currentHP = 1;
                     }
                     else if(enemy.type == enemyArray.rainbow){
                         enemy.type = enemyArray.grey;
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"white", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"pink", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"purple", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"dBlue", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"lBlue", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"green", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"yellow", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"orange", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"red", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"white", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"pink", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"purple", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"dBlue", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"lBlue", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"green", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"yellow", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"orange", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"red", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         enemy.currentHP = 1;
                     }
                     else if(enemy.type == enemyArray.brown){
                         enemy.type = enemyArray.rainbow;
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"rainbow", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"rainbow", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"rainbow", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"rainbow", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"rainbow", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"rainbow", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         enemy.currentHP = 1;
                     }
                     else if(enemy.type == enemyArray.boss1){
                         enemy.type = enemyArray.brown;
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"brown", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"brown", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"brown", 5, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"brown", 5, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"brown", 5, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"brown", 5, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"brown", 5, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x,enemy.y, enemy.direction,"brown", 5, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         enemy.currentHP = 5;
                     }
                     else if(enemy.type == enemyArray.blur){//first special, the whole thing is it's a way faster pink (who is already crazy fast) with 2 pinks inside.
                         enemy.type = enemyArray.pink;
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction,"pink", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x, enemy.y, enemy.direction,"pink", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                     }
                     else if(enemy.type == enemyArray.fishbowl){//outside layer of fish
                         enemy.currentHP = 2;
@@ -410,8 +410,8 @@ function updateEnemyStats(){
                     }
                     else if(enemy.type == enemyArray.fish){//inside layer of fish
                         enemy.type = enemyArray.dBlue;
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "dBlue", 1, enemy.pathAmount, enemy.distanceTraveled);
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "dBlue", 1, enemy.pathAmount, enemy.distanceTraveled);
+                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "dBlue", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
+                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "dBlue", 1, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);
                         enemy.currentHP = 1;
                     }
                     else if(enemy.type == enemyArray.sharkbowl){//outside layer of boss 2
@@ -422,7 +422,7 @@ function updateEnemyStats(){
                         enemy.currentHP = 5;
                         enemy.type = enemyArray.fishbowl;
                         for(var l=0; l < 20; l++){
-                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled);}
+                        spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);}
                     }
                     else{
                     enemyStats.splice(i, 1);}
@@ -537,7 +537,8 @@ function updateEnemySpawning() {
         else if(activeWaves[0].type == enemyArray.boss1){currentHP = 256;}
         else if(activeWaves[0].type == enemyArray.fishbowl){currentHP = 5;}
         else if(activeWaves[0].type == enemyArray.sharkbowl){currentHP = 500;}
-        spawnEnemy(entrance.x, entrance.y, path[0].direction, activeWaves[0].type.type, currentHP, 0,0);
+        var randomPath = getRandomNumber(path.length-1);
+        spawnEnemy(entrance[randomPath].x, entrance[randomPath].y, path[randomPath][0].direction, activeWaves[0].type.type, currentHP, 0,0, randomPath);
         framesToSpawn = 0;
         activeWaves[0].amount -= 1;
     }
@@ -545,7 +546,7 @@ function updateEnemySpawning() {
 }
 
 //Spawn an enemy function
-function spawnEnemy(x,y,direction,type, currentHP, pathAmount, distanceTraveled){
+function spawnEnemy(x,y,direction,type, currentHP, pathAmount, distanceTraveled, typePath){
     enemyStats.push({
         type: enemyArray[type],
             currentHP:currentHP,
@@ -556,6 +557,7 @@ function spawnEnemy(x,y,direction,type, currentHP, pathAmount, distanceTraveled)
             distanceTraveled: distanceTraveled,
             id: ++enemySpawnedIDs,
             direction: direction,
+            pathTaken: typePath,
             debuffs: []
         
     });

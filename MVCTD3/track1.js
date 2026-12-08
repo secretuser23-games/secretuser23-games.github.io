@@ -3,13 +3,12 @@
 
 
 //Order is L, then R, then U, then D.  Any modifiers(entrance/exit/etc) comes afterward.
-
-var entrance = {x: -31.25, y: 31.25};
-var exit = {x:-88, y:-88};
-var path = {0: {x: 31.25, y: 31.25, direction: Math.PI}, 1: {x: 968.5, y: 31.25, direction: 1.5*Math.PI}, 2: {x: 968.5, y: 968.5, direction: 2*Math.PI}, 3: {x: 31.25, y: 968.5, direction: 0.5*Math.PI}, 4: {x: 31.25, y: 153.75, direction: Math.PI}, 5: {x: 859, y: 153.75, direction: 1.5*Math.PI}, 6: {x: 859, y: 859, direction: 2*Math.PI}, 7: {x: 156.25, y:859, direction: 0.5*Math.PI}, 8: {x: 156.25, y:281.25, direction: 1*Math.PI}, 9: {x: 734, y:281.25, direction: 1.5*Math.PI}, 10: {x: 734, y:734, direction: 2*Math.PI}, 11: {x: 281.25, y:734, direction: 0.5*Math.PI}, 12: {x: 281.25, y:406.25, direction: Math.PI}, 13: {x: 594.75, y:406.25, direction: 1.5*Math.PI}, 14: {x: 594.75, y:594.75, direction: 2*Math.PI}, 15: {x: 406.25, y:594.75, direction: 0.5*Math.PI}, 16: {x: 406.25, y:532.25, direction: 0.5*Math.PI}};
+var type = "grass";
+var entrance = [{x: -31.25, y: 31.25}];
+var path = [[{x: 31.25, y: 31.25, direction: right}, {x: 968.5, y: 31.25, direction: down}, {x: 968.5, y: 968.5, direction: left}, {x: 31.25, y: 968.5, direction: up}, {x: 31.25, y: 153.75, direction: right}, {x: 859, y: 153.75, direction: down}, {x: 859, y: 859, direction: left}, {x: 156.25, y:859, direction: up}, {x: 156.25, y:281.25, direction: right}, {x: 734, y:281.25, direction: down}, {x: 734, y:734, direction: left}, {x: 281.25, y:734, direction: up}, {x: 281.25, y:406.25, direction: right}, {x: 594.75, y:406.25, direction: down}, {x: 594.75, y:594.75, direction: left}, {x: 406.25, y:594.75, direction: up}, {x: 406.25, y:532.25, direction: up}]];
 var trackInfo = [
 //Row 1
-[{track:true, x:0, y:0, tower:false, typeTrack:roadLR, trackDetails: entranceIndicator}, 
+[{track:true, x:0, y:0, tower:false, typeTrack:endR, trackDetails: entranceIndicator}, 
 {track:true, x:1, y:0, tower:false, typeTrack:roadLR},
 {track:true, x:2, y:0, tower:false, typeTrack:roadLR}, 
 {track:true, x:3, y:0, tower:false, typeTrack:roadLR}, 

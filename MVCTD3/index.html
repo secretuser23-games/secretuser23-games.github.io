@@ -6,7 +6,8 @@
         <link rel="icon" type="image/png" href="images/logo.png" />
     </head>
     <body>
-        <table id="mainMenuTable">
+        <canvas id="hmmenuCanvas" height="1000px" width="1000px"></canvas>
+        <!--<table id="mainMenuTable">
             <thead>
                 <tr>
                     <td><button class="optionButton fullButton">
@@ -37,7 +38,7 @@
                     <td><button class="optionButton fullButton" onclick="confirmClose()">Exit Game (closes tab)</button></td>
                 </tr>
             </tbody>
-        </table>
+        </table>-->
         <div id="playGame" class="closedMenu">
             <table id="mapChoiceMenu">
                 <thead>
@@ -57,7 +58,9 @@
                         <td class="fullBar">
                             <button onclick="openMap(2)" class="optionButton">Crossroads<br><img class="mapImages" src="images/mapImages/map2.png"></button>
                         </td>
-                        <td class="fullBar">Coming soon!</td>
+                        <td class="fullBar">
+                            <button onclick="openMap(3)" class="optionButton">Highway Exit<br><img class="mapImages" src="images/mapImages/map3.png"></button>
+                        </td>
                     </tr>
                 </tbody>
             </table>

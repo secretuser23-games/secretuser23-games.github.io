@@ -46,7 +46,7 @@ if(getSaves("mvctd3-chosenMap") === null){alert("No map chosen, auto-redirecting
 localStorage.setItem("mvctd3-chosenMap", null);
 //Setup variables
 //qwertyuiopasdfghjklzxcvbnm
-var version = "0.2.0";
+var version = "0.3.0";
 var loading = 0;
 var loadingMax = 0;
 function gebid(id) {
@@ -71,15 +71,32 @@ window.initImage = function(src){
 };
 
 //initImage variables
+var down = 1.5*Math.PI;
+var up = 0.5*Math.PI;
+var left = 2*Math.PI;
+var right = Math.PI;
 var roadLD = initImage("RoadLD.png");
 var entranceIndicatorD = initImage("EntranceIndicatorD.png");
+var entranceIndicatorU = initImage("EntranceIndicatorU.png");
+var sand = initImage("sand.png");
+var cactus = initImage("sandCactus.png");
 var clawExplosion = initImage("effects/clawExplosion/explosion1.png"), clawExplosion2 = initImage("effects/clawExplosion/explosion2.png"), clawExplosion3 = initImage("effects/clawExplosion/explosion3.png"), clawExplosion4 = initImage("effects/clawExplosion/explosion4.png"), clawExplosion5 = initImage("effects/clawExplosion/explosion5.png"), clawExplosion6 = initImage("effects/clawExplosion/explosion6.png"), clawExplosion7 = initImage("effects/clawExplosion/explosion7.png"), clawExplosion8 = initImage("effects/clawExplosion/explosion8.png");
 var exitIndicatorDown = initImage("ExitIndicatorD.png");
+var exitIndicatorRight = initImage("ExitIndicator.png");
 var roadLR = initImage("RoadLR.jpg");
 var roadUD = initImage("RoadUD.jpg");
 var roadLU = initImage("RoadLU.png");
 var roadRD = initImage("RoadRD.png");
 var roadRU = initImage("RoadRU.png");
+var roadLRUD = initImage("RoadLRUD.png");
+var roadRUD = initImage("RoadRUD.png");
+var roadLRD = initImage("RoadLRD.png");
+var roadLRU = initImage("RoadLRU.png");
+var roadRUD = initImage("RoadRUD.png");
+var endU = initImage("endU.png");
+var endD = initImage("endD.png");
+var endL = initImage("endR.png");
+var endR = initImage("endL.png");
 var grass = initImage("grass.png");
 var end = initImage("endU.png");
 var flamingOverlay = initImage("enemies/flaming.png");
@@ -166,6 +183,7 @@ if(version.includes("dev")){money = 10000000000000000000; hp = 10000000000000000
 
 //Fuunction to get a random number
 function getRandomNumber(max){
+    if(max == 0){return 0;}
     return Math.round(Math.random()*max);
 }
 
@@ -471,7 +489,7 @@ gebid("nextRoundButton").addEventListener("contextmenu", function(event){
 gebid("speedButton").addEventListener("contextmenu", function(event) {
     preSpaceSpeed = currentSpeed; 
     event.preventDefault(); 
-    var gameSpeedPrompt = prompt("How fast (1 is normal speed) do you want the game to be? Max allowed speed is 10x.");
+    var gameSpeedPrompt = prompt("How fast (1 is normal speed) do you want the game to be? Max allowed speed is 25x.");
     
     if (gameSpeedPrompt !== null && gameSpeedPrompt.trim() !== "" && Number.isFinite(Number(gameSpeedPrompt))) {
       var requestedSpeed = parseFloat(gameSpeedPrompt);
@@ -480,7 +498,7 @@ gebid("speedButton").addEventListener("contextmenu", function(event) {
           return;
       }
       
-      currentSpeed = Math.min(requestedSpeed, 10); 
+      currentSpeed = Math.min(requestedSpeed, 25); 
       console.log("Game speed changed to: " + currentSpeed + "x");
       
       clearInterval(gameInterval);
