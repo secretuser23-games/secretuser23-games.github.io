@@ -95,11 +95,11 @@ var towerLists = {
     },
     rattrap: {type: "rattrap",
         image: initImage("towers/rattrap.png"),
-        speed: 180,
+        speed: 60,
         damage: 5,
         range: 250,
-        baseCost: 450,
-        specialCosts: [500,1500,2500],
+        baseCost: 1500,
+        specialCosts: [1500,4500,7500],
         specialUpgrades: [
             "Loads rat traps with poison, causing the target to take extra damage later.",
             "Rat traps now explode, causing all those nearby to take damage.",
@@ -267,7 +267,7 @@ function updateTowerStats(){
         if(enemyStats && enemyStats.length > 0){
             targetedEnemy = checkForTargetedEnemy(tower.x, tower.y, tower.priority, (tower.type.range *1.25 ** tower.level[1]));
         }
-        if(targetedEnemy === null || targetedEnemy === undefined) {
+        if((targetedEnemy === null || targetedEnemy === undefined) && tower.type != towerLists.rattrap && tower.type != towerLists.farm) {
             if(tower.reloadTime <= 0) {
                 tower.reloadTime = 1;
             }
@@ -289,6 +289,7 @@ function updateTowerStats(){
                     if(tower.effects[k].effect.speed){
                     tower.reloadTime *= tower.effects[k].effect.speed;}
                 }
+                tower.reloadTime *= globalMultSpeed;
                 if(tower.type == towerLists.music){
                     if(tower.level[3] == 0){
                         for(var l=0; l<8; l++){
@@ -395,11 +396,13 @@ function updateTowerStats(){
                         }
                         if(extraTarget != null){
                             extraTarget.damageTaken += 1;
+                            if(Math.random() < chanceToDoExtraDamage){extraTarget.damageTaken += 1;}
                             log(JSON.stringify(extraTarget));
                         }
                     }
                     if(tower.level[3] > 0){
                         enemyStats[targetedEnemy].damageTaken += tower.level[2]+3;
+                        if(Math.random() < chanceToDoExtraDamage){enemyStats[targetedEnemy].damageTaken += 1;}
                     }
                     if(tower.level[3] == 3){
                         sniper3Explosion(tower.level[2]+1, enemyStats[targetedEnemy].x, enemyStats[targetedEnemy].y);
@@ -453,10 +456,10 @@ function attemptPlaceTower(){
             alert("Not enough money to place down! Cost is 250 btw");
         }
         else if(towerBeingPlacedType == 3 && money < 1000){
-            alert("Not enough money to place down! Cost is 1000 btw");
+            alert("Not enough money to place down! Cost is 1,000 btw");
         }
         else if(towerBeingPlacedType == 4 && money < 1000){
-            alert("Not enough money to place down! Cost is 1000 btw");
+            alert("Not enough money to place down! Cost is 1,000 btw");
         }
         else if(towerBeingPlacedType == 5 && money < 600){
             alert("Not enough money to place down! Cost is 600 btw");
@@ -464,8 +467,8 @@ function attemptPlaceTower(){
         else if(towerBeingPlacedType == 6 && money < 750){
             alert("Not enough money to place down! Cost is 750 btw");
         }
-        else if(towerBeingPlacedType == 7 && money < 450){
-            alert("Not enough money to place down! Cost is 450 btw");
+        else if(towerBeingPlacedType == 7 && money < 1500){
+            alert("Not enough money to place down! Cost is 1,500 btw");
         }
         else{
             location.tower = true;
@@ -499,7 +502,7 @@ function attemptPlaceTower(){
                 createTower(placementX, placementY, towerLists.sniper, towerLists.sniper.speed, [0,0,0,0,false], globalTowerID++);
             }
             else if(towerBeingPlacedType == 7){
-                money -= 450;
+                money -= 1500;
                 createTower(placementX, placementY, towerLists.rattrap, towerLists.rattrap.speed, [0,0,0,0,false], globalTowerID++);
             }
         }
@@ -602,7 +605,7 @@ function updateSidebarUI(tower) {
     var damageVal = tower.type.damage + tower.level[2];
     gebid("upgradeType").innerHTML = "Tower ID: " + tower.ID;
     if (gebid("sidebarTowerName")) gebid("sidebarTowerName").textContent = "Tower Type: " + tower.type.type.toUpperCase();
-    if (gebid("sidebarSpeedStat")) gebid("sidebarSpeedStat").textContent = "Attack Delay: " + speedVal + "s (Lv. " + tower.level[0] + ") \n Cost is " + Math.round(towerArray[towerOpenedID].type.baseCost* 1.5 ** (towerArray[towerOpenedID].level[0]+1));
+    if (gebid("sidebarSpeedStat")) gebid("sidebarSpeedStat").textContent = "Attack Delay: " + speedVal*globalMultSpeed + "s (Lv. " + tower.level[0] + ") \n Cost is " + Math.round(towerArray[towerOpenedID].type.baseCost* 1.5 ** (towerArray[towerOpenedID].level[0]+1));
     if (gebid("sidebarRangeStat")) gebid("sidebarRangeStat").textContent = "Tile Range: " + rangeVal + " (Lv. " + tower.level[1] + ")\n Cost is " + Math.round(towerArray[towerOpenedID].type.baseCost* 1.1 ** (towerArray[towerOpenedID].level[1]+1));
     if (gebid("sidebarDamageStat")) gebid("sidebarDamageStat").textContent = "Max Damage: " + damageVal + " (Lv. " + tower.level[2] + ")\n Cost is " + Math.round(towerArray[towerOpenedID].type.baseCost* 2 ** (towerArray[towerOpenedID].level[2]+1));
     if (gebid("sidebarSpecialStat")) gebid("sidebarSpecialStat").textContent = "Special: (Lv. " + tower.level[3] + ")\n Cost is " + towerArray[towerOpenedID].type.specialCosts[towerArray[towerOpenedID].level[3]];

@@ -4,8 +4,11 @@
         <meta charset="UTF-8" />
         <title>Come Buy Things at MVC Shop V3!</title>
         <style>
+            body{
+                margin:0;
+            }
             table {
-            width: 100vh;
+            width: 100vw;
             border-collapse: collapse;
             font-family: Arial, sans-serif;
             }
@@ -27,10 +30,11 @@
         </style>
     </head>
     <body>
-        <table><thead><tr><td title="These days, 1 Retry Token is around 50 Cat Coins.">Cat Coins   &lt;-&gt;  Retry Tokens</td><td>Amounts:</td><td><button onclick="window.location.href='index.html'">Back Home</button></td></tr></thead>
+        <table><thead><tr><td title="These days, 1 Retry Token is around 50 Cat Coins.">Cat Coins   &lt;-&gt;  Retry Tokens</td><td title="These days, 1 Upgrade Token is around 10 Cat Coins.">Cat Coins &lt;-&gt; Upgrade Tokens</td><td>Amounts:</td><td><button onclick="window.location.href='index.html'">Back Home</button></td></tr></thead>
         <tbody>
             <tr class="main"><th><button onclick="buyRT()">Buy (50CC = 1RT)</button><button onclick="sellRT()">Sell (1RT = 50CC)</button></th>
-            <th><p id="catCoinsP">Cat Coins: 100</p><p id="retryP">Retry Tokens: 1</p></th><th>Coming Soon!</th></tr></tbody></table>
+            <th><button onclick="buyUT()">Buy (10CC = 1UT)</button><button onclick="sellUT()">Sell (1UT = 10CC)</button></th>
+            <th><p id="catCoinsP">Cat Coins: 100</p><p id="retryP">Retry Tokens: 1</p><p id="upgradeTP">Upgrade Tokens: 0</p></th><th><button onclick="window.location.href='permanentupgrades.html'">Permanent Upgrades (uses Upgrade Tokens)</button></th></tr></tbody></table>
         <script src="shop.js"></script>
     </body>
 </html>

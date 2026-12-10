@@ -1,8 +1,7 @@
 //NOTES:
 //GAME IDEAS:
 //Rounds to 100 with bosses every 10 rounds
-//Multi-lane maps
-//Global Retry Tokens and Cash to spend for repeating permanent upgrades.
+//Powerup Meters for Spd, Dmg and MNY.
 //Story mode with True Bosses, LATER
 //
 //62.5 is one unit
@@ -34,6 +33,9 @@ function getSaves(lsID){
 function setSaves(lsID, change){
     localStorage.setItem(lsID, change);
 }
+var permanentUpgrades=getSaves("MVCTD3-permanent");
+if(!getSaves("MVCTD3-permanent")){alert("It appears you have not gone to the Permanent Upgrade Store. We recommend you do so soon, as it is very powerful.");permanentUpgrades = {SPD:0, MNY:0, DMG:0};}
+var globalMultSpeed = (permanentUpgrades.SPD != 11)?(1-(0.02*permanentUpgrades.SPD)) : 0.75;
 var settings = getSaves("mvctd3-settings");
 if(settings.sidebarHexBackgroundColor != "#a52a2a"){gebid("leftPart").style.backgroundColor = settings.sidebarHexBackgroundColor;gebid("rightPart").style.backgroundColor = settings.sidebarHexBackgroundColor;}
 if(settings.sidebarHexTextColor != "#ffffff"){gebid("leftPart").style.color = settings.sidebarHexTextColor;gebid("rightPart").style.color = settings.sidebarHexTextColor;}
@@ -175,8 +177,16 @@ updateProgressBar(100);
 //effects require an initImage broken into frames (starts at 0), x pos, y pos, width, height, rotation, opacity, frame (current), and a max frame 
 var towerBeingPlacedType = 0, hasSeenEndlessModeAlert = false, effects = [], money = 500, farmsBuffExtraMoney = 0, hp = 100, selectedTower = null, towerOpenedID = 0, globalTowerID = 0, isPlacingTower = false, placementX = 0, mouseX = 0, mouseY = 0, placementY = 0, isSpawningFinished = false, preSpaceSpeed = 1, isSpaceHeldDown = false, enemySpawnedIDs = 0, currentWave = 0, gameInterval = null, framesToSpawn = 0, currentSpeed = 1, frameCount = 0, totalFramesRendered = 0, lastTime = performance.now(), currentRound = 0, fps = 60, isGameLoopRunning = false, eorMoney = 0, retryTokens = getSaves("MVCTD3-economy").retryTokens, catCoins = getSaves("MVCTD3-economy").catCoins, draw = true; 
 
-
-
+money += (25*permanentUpgrades.MNY);
+if(permanentUpgrades.MNY == 11){
+    money += 225;
+}
+var changeToDoExtraDamage = 0.02*permanentUpgrades.DMG;
+var changeToDoExtraDamage2 = 0;
+if(permanentUpgrades.DMG == 11){
+    chanceToDoExtraDamage -= 0.02;
+    chanceToDoExtraDamage2 = 0.05;
+}
 //For me only: If I am editing, give me infinite money and hp for testing
 
 if(version.includes("dev")){money = 10000000000000000000; hp = 10000000000000000000;}

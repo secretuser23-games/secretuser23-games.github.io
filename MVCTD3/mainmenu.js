@@ -1,7 +1,8 @@
 if(!localStorage.getItem("mvctd3-settings")){alert("Welcome to Mice Vs. Cats Version 3! To start, click the roof to choose a map."); localStorage.setItem("mvctd3-settings", JSON.stringify({showTutorial: true, sidebarHexBackgroundColor: "#a22a2a", bodyBackgroundTextColor: "#888888", sidebarHexTextColor: "#ffffff", currentVersion: "0.3.0"}));}
-if(!localStorage.getItem("MVCTD3-economy")){alert("Here are 100 Cat Coins and a Retry Token to help you out!");localStorage.setItem("MVCTD3-economy", JSON.stringify({catCoins: 100, retryTokens: 1}));}
+if(!localStorage.getItem("MVCTD3-economy")){alert("Here are 100 Cat Coins and a Retry Token to help you out!");localStorage.setItem("MVCTD3-economy", JSON.stringify({catCoins: 100, retryTokens: 1, upgradeTokens:0}));}
 var currentVersion = "0.3.0";
 var mouseX, mouseY;
+function getSaveDataInfo(lsID){return JSON.parse(localStorage.getItem(lsID));}
 function gebid(gebid){
     return document.getElementById(gebid);
 }

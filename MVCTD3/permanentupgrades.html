@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <title>Permanent Upgrades Shop</title>
+        <style>
+            body{
+                background-color: darkblue;
+                color: white;
+                margin:0;
+                padding:0;
+            }
+            table {
+            width: auto;
+            border-collapse: collapse;
+            font-family: Arial, sans-serif;
+            }
+            th, td {
+            border: 1px solid #dddddd;
+            padding: 10px;
+            text-align: left;
+            }
+            #a{
+                width: 10vw;
+            }
+            th {
+            background-color: #f4f4f4;
+            width: 30%;
+            }
+            tr.main{
+                height:75vh;
+            }
+            tr.lower{
+                height: 14vh;
+            }
+            thead{
+                height:10vh;
+            }
+            img{
+                position:relative;
+                top:0;
+                padding:0;
+                margin:0 auto;
+                height:60vh;
+                width:auto;
+            }
+            .imgtd{
+                width:1px;
+                vertical-align:top;
+            }
+            .buyButtons{
+                height:10vh;
+                width:100%;
+                position:relative;
+                margin:0;
+                margin-top:2vh;
+                bottom:0;
+                background-color: grey;
+                color: white;
+                border:2px inset black;
+            }
+        </style>
+    </head>
+    <body>
+        <table><thead><tr><td id="a">Upgrade Tokens Avaliable:</td><td title="How much SPD (speed) permanent upgrades you have bought">SPD Meter:</td><td title="How much MNY (starting money) permanent upgrades you have bought">MNY Meter:</td><td title="How much DMG (damage) permanent upgrades you have bought">DMG Meter:</td></tr></thead>
+            <tbody><tr class="main"><td><h1 id="upgradeTA">0</h1></td><td class="imgtd"><img src="images/permaUpgrades/power0.png" id="spdmeter"><button class="buyButtons" onclick="buySPD()">Buy Upgrade</button></td><td class="imgtd"><img src="images/permaUpgrades/power0.png" id="mnymeter"><button class="buyButtons" onclick="buyMNY()">Buy Upgrade</button></td><td class="imgtd"><img src="images/permaUpgrades/power0.png" id="dmgmeter"><button class="buyButtons" onclick="buyDMG()">Buy Upgrade</button></td></tr>
+            <tr class="lower"><td><p>Current Effect:</p></td><td><p id="spdp">No current effect on speed</p></td><td id="mnyp">No bonus to starting money</td><td id="dmgp">No effect on damage</td></tr></tbody></table>
+        <script src="permanentupgrades.js"></script>
+    </body>
+</html>
