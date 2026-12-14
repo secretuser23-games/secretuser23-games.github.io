@@ -351,6 +351,7 @@ function activateCatnip(){
 //Nuke ability
 function activateNuke(){
     if(money >= 1000){
+        money -= 1000;
     var pushEffect = [];
     for(var i=0; i<10; i++){pushEffect.push(nukeEffect);}
     for(var j=0; j<10; j++){pushEffect.push(nukeEffect2);}
@@ -508,7 +509,7 @@ gebid("speedButton").addEventListener("contextmenu", function(event) {
           return;
       }
       
-      currentSpeed = Math.min(requestedSpeed, 25); 
+      currentSpeed = Math.min(Math.round(requestedSpeed, 25)); 
       console.log("Game speed changed to: " + currentSpeed + "x");
       
       clearInterval(gameInterval);

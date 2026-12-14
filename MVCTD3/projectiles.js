@@ -23,7 +23,7 @@ function sniper3Explosion(damage, x, y){
         var target = enemyStats[i];
         if(findDist(target.x, target.y, x, y) <= 125){
             target.damageTaken += damage;
-            if(Math.random() > chanceToDoExtraDamage){target.damageTaken++;if(Math.random() > chanceToDoExtraDamage2){target.damageTaken++;}}
+            if(Math.random() < chanceToDoExtraDamage){target.damageTaken++;if(Math.random() < chanceToDoExtraDamage2){target.damageTaken++;}}
         }
     }
     effects.push({
@@ -84,13 +84,13 @@ function drawProjectiles(){
                     
                     //Update enemy damage taken
                     enemyStats[j].damageTaken += dmg;
-                    if(Math.random() > chanceToDoExtraDamage){enemyStats[j].damageTaken++;if(Math.random() > chanceToDoExtraDamage2){enemyStats[j].damageTaken++;}}
+                    if(Math.random() < chanceToDoExtraDamage){enemyStats[j].damageTaken++;if(Math.random() < chanceToDoExtraDamage2){enemyStats[j].damageTaken++;}}
                     
                     //If projectile has explosion
                     if(proj.explosion){
                         
                         //For each enemy: If they are close enough, up by 1 damage
-                        for(var k=0; k<enemyStats.length; k++){if(findDist(proj.x, proj.y, enemyStats[k].x, enemyStats[k].y) <= 50){enemyStats[k].damageTaken++;if(Math.random() > chanceToDoExtraDamage){enemyStats[j].damageTaken++;if(Math.random() > chanceToDoExtraDamage2){enemyStats[j].damageTaken++;}}}}
+                        for(var k=0; k<enemyStats.length; k++){if(findDist(proj.x, proj.y, enemyStats[k].x, enemyStats[k].y) <= 50){enemyStats[k].damageTaken++;if(Math.random() < chanceToDoExtraDamage){enemyStats[j].damageTaken++;if(Math.random() < chanceToDoExtraDamage2){enemyStats[j].damageTaken++;}}}}
                         
                         //Push the image of the explosion
                         effects.push({
@@ -121,7 +121,7 @@ function drawProjectiles(){
                 
                 //Up money and delete projectile
                 money += proj.damage;
-                projetileList.splice(i,1);
+                projectileList.splice(i,1);
             }
             else{
                 //As long as the projectile is there, draw the image.
@@ -181,7 +181,7 @@ function drawProjectiles(){
                         for(var m = 0; m < enemyStats.length; m++){
                             if(findDist(proj.x, proj.y, enemyStats[m].x, enemyStats[m].y) <= 50){
                                 enemyStats[m].damageTaken++;
-                                if(Math.random() > chanceToDoExtraDamage){enemyStats[m].damageTaken++;if(Math.random() > chanceToDoExtraDamage2){enemyStats[m].damageTaken++;}}
+                                if(Math.random() < chanceToDoExtraDamage){enemyStats[m].damageTaken++;if(Math.random() < chanceToDoExtraDamage2){enemyStats[m].damageTaken++;}}
                                 if(proj.explosion == 3){
                                     enemyStats[m].debuffs.push({name: "burning-sideExplosion", length: 120, damage: 1});
                                 }
@@ -232,11 +232,11 @@ function drawProjectiles(){
                     
                     //Update enemy damage taken
                     enemyStats[n].damageTaken += damg;
-                    if(Math.random() > chanceToDoExtraDamage){enemyStats[n].damageTaken++;if(Math.random() > chanceToDoExtraDamage2){enemyStats[n].damageTaken++;}}
+                    if(Math.random() < chanceToDoExtraDamage){enemyStats[n].damageTaken++;if(Math.random() < chanceToDoExtraDamage2){enemyStats[n].damageTaken++;}}
                     
                     
                     //Break projectile
-                    projectileList.splice(n, 1);
+                    projectileList.splice(i, 1);
                     hitEmeny = true;
                     break;
                 }
@@ -258,7 +258,7 @@ function drawProjectiles(){
                     
                     //Update enemy damage taken
                     enemyStats[o].damageTaken += damg67;
-                    if(Math.random() > chanceToDoExtraDamage){enemyStats[0].damageTaken++;if(Math.random() > chanceToDoExtraDamage2){enemyStats[0].damageTaken++;}}
+                    if(Math.random() < chanceToDoExtraDamage){enemyStats[o].damageTaken++;if(Math.random() < chanceToDoExtraDamage2){enemyStats[o].damageTaken++;}}
                     //if should poison, do that
                     if(proj.explosion > 0){enemyStats[o].debuffs.push({name: "rattrap-poison", damage: 1, length: 180});}
                     //if should explode, do that and show explosion
@@ -266,7 +266,7 @@ function drawProjectiles(){
                         for(var p = 0; p<enemyStats.length;p++){
                             if(findDist(proj.x, proj.y, enemyStats[p].x, enemyStats[p].y) < 125){
                                 enemyStats[p].damageTaken += 2;
-                                if(Math.random() > chanceToDoExtraDamage){enemyStats[p].damageTaken++;if(Math.random() > chanceToDoExtraDamage2){enemyStats[p].damageTaken++;}}
+                                if(Math.random() < chanceToDoExtraDamage){enemyStats[p].damageTaken++;if(Math.random() < chanceToDoExtraDamage2){enemyStats[p].damageTaken++;}}
                             }
                         }
                         effects.push({

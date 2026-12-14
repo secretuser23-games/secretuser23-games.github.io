@@ -126,18 +126,17 @@ function openMenu(id){
 }
 function openMap(id){
     var e = confirm("Would you like to play map " + id + "?");
-    localStorage.setItem("mvctd3-chosenMap", id);
-    if(e == true){window.location.href = "game.html";}
+    if(e == true){localStorage.setItem("mvctd3-chosenMap", id);window.location.href = "game.html";}
 }
 var settings = getSaveDataInfo("mvctd3-settings");
 if(settings.currentVersion != currentVersion){
     alert ("New version found! Some settings could be wrong, so give us a couple seconds to fill in what's missing.");
     if(!settings.sidebarHexBackgroundColor){settings.sidebarHexBackgroundColor = "#a52a2a";}
-    else if(!settings.sidebarHexTextColor){settings.sidebarHexTextColor = "#ffffff";}
-    else if(!settings.buttonHexBackgroundColor){settings.buttonHexBackgroundColor = "#4caf50";}
-    else if(!settings.buttonHexTextColor){settings.buttonHexTextColor = "#ffffff";}
-    else if(!settings.bodyBackgroundTextColor){settings.bodyBackgroundTextColor = "#888888";}
-    else if(!settings.showTutorial){settings.showTutorial = true;}
+    if(!settings.sidebarHexTextColor){settings.sidebarHexTextColor = "#ffffff";}
+    if(!settings.buttonHexBackgroundColor){settings.buttonHexBackgroundColor = "#4caf50";}
+    if(!settings.buttonHexTextColor){settings.buttonHexTextColor = "#ffffff";}
+    if(!settings.bodyBackgroundTextColor){settings.bodyBackgroundTextColor = "#888888";}
+    if(!settings.showTutorial){settings.showTutorial = true;}
     settings.currentVersion = currentVersion;
     localStorage.setItem("mvctd3-settings", JSON.stringify(settings));
 }

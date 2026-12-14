@@ -45,7 +45,7 @@ var towerLists = {
         speed:60, 
         damage: 1, 
         range: 200, 
-        baseCost: 400, 
+        baseCost: 250, 
         specialCosts: [250, 500, 750], 
         specialUpgrades: [
             "Utilises the second cannon to fire a claw directly backwards from the target", 
@@ -168,7 +168,7 @@ function checkForTargetedEnemy(towerX, towerY, targetPriority, range){
                 out = j;
             }
             else if(selected.type.hpToDrain == highestDamage && findDist(tPx, tPy, selected.x, selected.y) <= range){
-                if(selected.type.distanceTraveled > maxDist){
+                if(selected.distanceTraveled > maxDist){
                     highestDamage = selected.type.hpToDrain;
                     maxDist = selected.distanceTraveled;
                     out = j;
@@ -187,7 +187,7 @@ function checkForTargetedEnemy(towerX, towerY, targetPriority, range){
                 out = k;
             }
             else if(chosen.type.hpToDrain == lowestDamage && findDist(tPx, tPy, chosen.x, chosen.y) <= range){
-                if(chosen.type.distanceTraveled < maxDistnace){
+                if(chosen.distanceTraveled < maxDistnace){
                     lowestDamage = chosen.type.hpToDrain;
                     maxDistnace = chosen.distanceTraveled;
                     out = k;
@@ -273,8 +273,8 @@ function updateTowerStats(){
             }
             continue;
         }
-        var towerPixelX = tower.x * 62.5;
-        var towerPixelY = tower.y * 62.5;
+        var towerPixelX = tower.x * 62.5+31.25;
+        var towerPixelY = tower.y * 62.5+31.25;
         if(tower.type != towerLists.farm && tower.type != towerLists.rattrap){
         target = findTargetToFireAt(tower.priority, towerPixelX, towerPixelY, targetedEnemy);}
         //Make shorter ASAP, as is too long
@@ -397,7 +397,6 @@ function updateTowerStats(){
                         if(extraTarget != null){
                             extraTarget.damageTaken += 1;
                             if(Math.random() < chanceToDoExtraDamage){extraTarget.damageTaken += 1;}
-                            log(JSON.stringify(extraTarget));
                         }
                     }
                     if(tower.level[3] > 0){

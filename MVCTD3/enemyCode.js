@@ -17,7 +17,9 @@ var enemyArray = {
     fishbowl: {src: initImage("enemies/fishbowl.png"), spawn: [], speed: 1, hpToDrain: 40, type: "fishbowl"},
     fish: {src: initImage("enemies/fish.png"), spawn: [], speed: 0.5, hpToDrain: 35, type: "fish"},
     sharkbowl: {src: initImage("enemies/sharkbowl.png"), spawn: [], speed: 0.25, hpToDrain: 1312, type: "sharkbowl"},
-    shark: {src: initImage("enemies/shark.png"), spawn: [], speed: 0.125, hpToDrain: 812, type: "shark"}
+    shark: {src: initImage("enemies/shark.png"), spawn: [], speed: 0.125, hpToDrain: 812, type: "shark"},
+    sneaky: {src: initImage("enemies/brownMouse.png"), spawn: [], speed: 2, hpToDrain: 1449, type: "sneaky"},
+    sneakyBoss: {src: initImage("enemies/greenMouse.png"), spawn: [], speed: 0.5, hpToDrain: 6796, type: "sneakyBoss"}
 };
 
 //Setup nesting info
@@ -421,13 +423,12 @@ function updateEnemyStats(){
                     else if(enemy.type == enemyArray.shark){//inside layer of boss 2
                         enemy.currentHP = 5;
                         enemy.type = enemyArray.fishbowl;
-                        for(var l=0; l < 20; l++){
+                        for(var l=0; l < 19; l++){
                         spawnEnemy(enemy.x, enemy.y, enemy.direction, "fishbowl", 5, enemy.pathAmount, enemy.distanceTraveled, enemy.pathTaken);}
                     }
                     else{
                     enemyStats.splice(i, 1);}
                     money += (1 / (1+(currentRound*0.025)));
-                    break;
                 }}
             }
         }
