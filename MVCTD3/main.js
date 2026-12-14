@@ -181,8 +181,8 @@ money += (25*permanentUpgrades.MNY);
 if(permanentUpgrades.MNY == 11){
     money += 225;
 }
-var changeToDoExtraDamage = 0.02*permanentUpgrades.DMG;
-var changeToDoExtraDamage2 = 0;
+var chanceToDoExtraDamage = 0.02*permanentUpgrades.DMG;
+var chanceToDoExtraDamage2 = 0;
 if(permanentUpgrades.DMG == 11){
     chanceToDoExtraDamage -= 0.02;
     chanceToDoExtraDamage2 = 0.05;
@@ -358,7 +358,7 @@ function activateNuke(){
     for(var l=0; l<10; l++){pushEffect.push(nukeEffect2);}
     for(var m=0; m<10; m++){pushEffect.push(nukeEffect);}
     effects.push({
-        image: pusheffect,
+        image: pushEffect,
         x: 500, y: 500, width:1000, height:1000, direction: 0, frame: 0, opacity: 0.75
     });
     for(var n=0; n<50; n++){

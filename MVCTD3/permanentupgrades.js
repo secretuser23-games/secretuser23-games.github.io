@@ -1,4 +1,3 @@
-localStorage.setItem("MVCTD3-economy", JSON.stringify({catCoins: 1000000, retryTokens: 1000000, upgradeTokens: 1000000}));
 function gebid(id){return document.getElementById(id);}
 function getSave(id){return JSON.parse(localStorage.getItem(id));}
 if(!getSave("MVCTD3-permanent")){alert("First time? Let me help you.");alert("On the left is your current Upgrade Tokens avaliable.");alert("Use these to get permanent but small upgrades to your speed, damage, and starting money.");setSave("MVCTD3-permanent", {SPD:0, MNY:0, DMG:0});}

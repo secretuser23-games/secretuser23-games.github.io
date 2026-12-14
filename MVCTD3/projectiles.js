@@ -121,7 +121,7 @@ function drawProjectiles(){
                 
                 //Up money and delete projectile
                 money += proj.damage;
-                proj.splice(i,1);
+                projetileList.splice(i,1);
             }
             else{
                 //As long as the projectile is there, draw the image.

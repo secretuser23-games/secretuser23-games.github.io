@@ -200,7 +200,7 @@ function checkForTargetedEnemy(towerX, towerY, targetPriority, range){
         for(var l = 0; l < enemyStats.length; l++){
             var emeny = enemyStats[l];
             if(findDist(tPx, tPy, emeny.x, emeny.y) <= range){
-                if(emeny.distanceTraveled > maxDist2) {
+                if(emeny.distanceTraveled < maxDist2) {
                     maxDist2 = emeny.distanceTraveled;
                     out = l;
                 }

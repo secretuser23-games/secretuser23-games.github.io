@@ -1,4 +1,3 @@
-localStorage.setItem("MVCTD3-economy", JSON.stringify({retryTokens: 100000000, catCoins: 10000000, upgradeTokens: 0}));
 var retryTokens = JSON.parse(localStorage.getItem("MVCTD3-economy")).retryTokens;
 var catCoins = JSON.parse(localStorage.getItem("MVCTD3-economy")).catCoins;
 if(!JSON.parse(localStorage.getItem("MVCTD3-economy")).upgradeTokens){localStorage.setItem("MVCTD3-economy", JSON.stringify({retryTokens: JSON.stringify(retryTokens), catCoins: JSON.stringify(catCoins), upgradeTokens: 0}));}
@@ -17,7 +16,7 @@ function sellRT(){
     var amount = prompt("Choose how many to sell (you have " + retryTokens + ")");
     amount = Number(amount);
     if(Number.isFinite(amount) != true || amount < 0){alert("This is not a number or is negative!");}
-    else if(amount > upgradeTokens){alert("You do not have this many Retry Tokens to sell. You can only sell up to " + upgradeTokens + " Retry Tokens");}
+    else if(amount > tetryTokens){alert("You do not have this many Retry Tokens to sell. You can only sell up to " + retryTokens + " Retry Tokens");}
     else{
         retryTokens -= amount;
         catCoins += 50*amount;
@@ -30,7 +29,7 @@ function buyRT() {
     var amount = prompt("Choose how many to buy (you can buy up to  "+ maxToBuy+")");
     amount = Number(amount);
     if(Number.isFinite(amount) != true || amount < 0){alert("This is not a number or is negative!");}
-    else if(amount > maxToBuy){alert("You do not have this many Cat Coins. You can only sell up to " + maxToBuy + " Retry Tokens");}
+    else if(amount > maxToBuy){alert("You do not have this many Cat Coins. You can only buy up to " + maxToBuy + " Retry Tokens");}
     else{
         retryTokens += amount;
         catCoins -= 50*amount;
@@ -42,7 +41,7 @@ function sellUT(){
     var amount = prompt("Choose how many to sell (you have " + upgradeTokens + ")");
     amount = Number(amount);
     if(Number.isFinite(amount) != true || amount < 0){alert("This is not a number or is negative!");}
-    else if(amount > retryTokens){alert("You do not have this many Upgrade Tokens to sell. You can only sell up to " + upgradeTokens + " upgrade Tokens");}
+    else if(amount > upgradeTokens){alert("You do not have this many Upgrade Tokens to sell. You can only sell up to " + upgradeTokens + " upgrade Tokens");}
     else{
         upgradeTokens -= amount;
         catCoins += 10*amount;
